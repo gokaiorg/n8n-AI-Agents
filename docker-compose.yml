@@ -1,0 +1,25 @@
+version: '3.8'
+
+services:
+  n8n:
+    image: n8nio/n8n
+    restart: unless-stopped
+    ports:
+      - "5678:5678"
+    volumes:
+      - ~/.n8n:/home/node/.n8n
+    environment:
+      - N8N_HOST=localhost
+      - N8N_PORT=5678
+      - N8N_PROTOCOL=http
+      - NODE_ENV=production
+      - WEBHOOK_URL=http://localhost:5678/
+      # Optional: For production, generate a strong encryption key:
+      # - N8N_ENCRYPTION_KEY=your_very_strong_random_key_here
+      # Optional: For basic authentication (highly recommended for any public access):
+      # - N8N_BASIC_AUTH_ACTIVE=true
+      # - N8N_BASIC_AUTH_USER=n8nuser
+      # - N8N_BASIC_AUTH_PASSWORD=your_secure_password
+    # If you want to use a database other than SQLite (e.g., PostgreSQL),
+    # you would add a database service here and configure n8n to use it.
+    # For local testing, SQLite (default) is usually fine.
